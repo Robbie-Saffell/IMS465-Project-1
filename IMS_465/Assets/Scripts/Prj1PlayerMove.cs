@@ -10,6 +10,7 @@ public class Prj1PlayerMove : MonoBehaviour
     public GameObject Player;
     private Rigidbody rb;
     private Collider hitbox;
+    private Animator animator;
     // Movement
     public float speed = 5f;
     private float moveX;
@@ -23,6 +24,7 @@ public class Prj1PlayerMove : MonoBehaviour
         Prj1HealthUI.PlayerDeath += OnPlayerDeath;
         rb = GetComponent<Rigidbody>();
         hitbox = GetComponent<CapsuleCollider>(); // Gets the first matching component, hit detection collider needs to be first
+        animator = GetComponent<Animator>();
     }
     void OnMove(InputValue movementValue)
     {
@@ -31,14 +33,15 @@ public class Prj1PlayerMove : MonoBehaviour
         moveY = movementVector.y;
     }
     // Uses the built in input system jump for the dodge trigger.
-    async void OnJump()
+    void OnJump()
     {
-        hitbox.enabled = false;
-        speed = 20f;
-        await waitFor(20);
-        hitbox.enabled = true;
-        await waitFor(8);
-        speed = 5f;
+        animator.SetTrigger("Jump");
+        //hitbox.enabled = false;
+        //speed = 20f;
+        //await waitFor(20);
+        //hitbox.enabled = true;
+        //await waitFor(8);
+        //speed = 5f;
     }
     private void FixedUpdate()
     {
