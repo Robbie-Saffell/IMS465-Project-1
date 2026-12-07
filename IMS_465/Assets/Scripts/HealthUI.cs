@@ -8,6 +8,8 @@ public class Prj1HealthUI : MonoBehaviour
     public static Action PlayerDeath;
     // GameObjects
     public Prj1HealthUI HUI;
+    public GameObject Player;
+    public GameObject PlayerPrefab;
     // Ints
     public int health = 3;
     // Images
@@ -22,7 +24,7 @@ public class Prj1HealthUI : MonoBehaviour
     }
     private void OnEnable()
     {
-        Weapon.TakeDamage += UITakeDamage; // Setup the observer for detecting TakeDamage event
+        PlayerController.UITakeDamage += UITakeDamage; // Setup the observer for detecting TakeDamage event
         health = 3;
         heart1.enabled = true;
         heart2.enabled = true;
@@ -46,8 +48,17 @@ public class Prj1HealthUI : MonoBehaviour
         {
             heart1.enabled = false;
             HUI.enabled = false;
-            PlayerDeath?.Invoke(); // Kill player if they have 0 health
+            KillPlayer();
             HUI.enabled = true;
         }
+    }
+    public void KillPlayer()
+    {
+        // Destroy current player object
+        GameObject.Destroy(Player);
+        // Make a new one
+        Vector3 spawn = new Vector3(0, 1, -2);
+        Player = Instantiate(PlayerPrefab, spawn, Quaternion.identity);
+        health = 3;
     }
 }
